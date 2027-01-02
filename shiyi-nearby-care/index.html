@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f4">
+  <meta name="referrer" content="no-referrer">
+  <title>Find nearby care</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="care" aria-labelledby="title">
+    <header>
+      <h1 id="title">Find nearby care</h1>
+      <p class="area">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 10c0 5.6-6.1 10.9-8 12-1.9-1.1-8-6.4-8-12a8 8 0 0 1 16 0Z"/>
+          <circle cx="12" cy="10" r="2.3"/>
+        </svg>
+        <span id="area">Toronto, ON</span>
+      </p>
+    </header>
+
+    <div class="location-tools">
+      <form id="search" role="search" aria-label="Search by area">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>
+        </svg>
+        <input id="place" type="search" aria-label="City or postal code" placeholder="City or postal code"
+               required maxlength="100" autocomplete="off" enterkeyhint="search">
+        <button type="submit">Search</button>
+      </form>
+      <button id="locate" type="button" aria-describedby="permission">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>
+          <path d="M12 1v3m0 16v3M1 12h3m16 0h3"/>
+        </svg>
+        <span>Use my location</span>
+      </button>
+    </div>
+    <p id="permission">With your permission, we’ll share your approximate location with Google Maps.</p>
+    <p id="feedback" role="status" aria-live="polite"></p>
+    <a id="standalone" href="./" target="_blank" rel="noopener noreferrer" hidden>Open in a new tab</a>
+
+    <section aria-label="Care map">
+      <div class="map" id="map">
+        <div class="loading" id="loading">Loading Google Maps…</div>
+        <noscript>Enable JavaScript to use the map and search by location.</noscript>
+      </div>
+      <div class="actions">
+        <div class="categories" role="group" aria-label="Type of care">
+          <button type="button" data-category="Hospitals" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="3" width="16" height="18" rx="2"/>
+              <path d="M9 9h6m-3-3v6M9 21v-5h6v5"/>
+            </svg>Hospitals
+          </button>
+          <button type="button" data-category="Dermatologists" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 3H4a1 1 0 0 0-1 1v4a5.5 5.5 0 0 0 11 0V4a1 1 0 0 0-1-1h-2M8.5 13.5V15a5 5 0 0 0 10 0v-3M6 2v2m5-2v2"/>
+              <circle cx="18.5" cy="9.5" r="2.5"/>
+            </svg>Dermatologists
+          </button>
+        </div>
+        <a class="open-map" id="open-map" target="_blank" rel="noopener noreferrer"
+           href="https://www.google.com/maps/search/?api=1&amp;query=hospitals+near+downtown+Toronto+Ontario">
+          <span>Open Google Maps</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 4h6v6m0-6L10 14m0-9H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/>
+          </svg>
+        </a>
+      </div>
+      <div id="map-note" role="status"></div>
+    </section>
+    <section id="shortcuts" aria-labelledby="links-title">
+      <h2 id="links-title">Toronto hospital shortcuts</h2>
+      <ol id="hospitals"></ol>
+    </section>
+    <template id="row">
+      <li class="card">
+        <button class="select" type="button" aria-pressed="false" aria-controls="map">
+          <span class="number" aria-hidden="true"></span>
+          <span><strong></strong><span class="detail"></span></span>
+        </button>
+        <a class="directions" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12 12 3l9 9-9 9-9-9Z"/><path d="M9 14v-3h6m-2-2 2 2-2 2"/>
+          </svg>
+        </a>
+      </li>
+    </template>
+  </main>
+</body>
+</html>
